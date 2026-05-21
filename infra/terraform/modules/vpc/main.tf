@@ -1,19 +1,17 @@
 # ==================================================================================================================== #
-# Terraform - VPC
+# Module - VPC
 #
 # Two-AZ VPC with public and private subnets, internet gateway, and NAT gateway.
-# ECS tasks run in private subnets and egress via NAT gateway for ECR pulls.
-# RDS sits in private subnets with no public access.
 # ==================================================================================================================== #
 # VPC
 
 resource "aws_vpc" "main" {
-  cidr_block           = "10.0.0.0/16"
+  cidr_block           = var.cidr_block
   enable_dns_support   = true
   enable_dns_hostnames = true
 
   tags = {
-    Name = "${local.name_prefix}-vpc"
+    Name = "${var.name_prefix}-vpc"
   }
 }
 
@@ -24,8 +22,15 @@ resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name = "${local.name_prefix}-igw"
+    Name = "${var.name_prefix}-igw"
   }
+}
+
+# ==================================================================================================================== #
+# Availability Zones
+
+data "aws_availability_zones" "available" {
+  state = "available"
 }
 
 # ==================================================================================================================== #
@@ -40,12 +45,8 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${local.name_prefix}-public-${count.index + 1}"
+    Name = "${var.name_prefix}-public-${count.index + 1}"
   }
-}
-
-data "aws_availability_zones" "available" {
-  state = "available"
 }
 
 # ==================================================================================================================== #
@@ -59,7 +60,7 @@ resource "aws_subnet" "private" {
   availability_zone = data.aws_availability_zones.available.names[count.index]
 
   tags = {
-    Name = "${local.name_prefix}-private-${count.index + 1}"
+    Name = "${var.name_prefix}-private-${count.index + 1}"
   }
 }
 
@@ -70,7 +71,7 @@ resource "aws_eip" "nat" {
   domain = "vpc"
 
   tags = {
-    Name = "${local.name_prefix}-nat-eip"
+    Name = "${var.name_prefix}-nat-eip"
   }
 }
 
@@ -81,7 +82,7 @@ resource "aws_nat_gateway" "main" {
   depends_on = [aws_internet_gateway.main]
 
   tags = {
-    Name = "${local.name_prefix}-nat"
+    Name = "${var.name_prefix}-nat"
   }
 }
 
@@ -97,7 +98,7 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-public-rt"
+    Name = "${var.name_prefix}-public-rt"
   }
 }
 
@@ -117,7 +118,7 @@ resource "aws_route_table" "private" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-private-rt"
+    Name = "${var.name_prefix}-private-rt"
   }
 }
 

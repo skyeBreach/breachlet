@@ -1,5 +1,5 @@
 # ==================================================================================================================== #
-# Terraform - Security Groups
+# Module - Security Groups
 #
 # Least-privilege security groups for ALB, ECS, RDS, and bastion. Traffic flows
 # Internet -> ALB (80) -> ECS (3000) -> RDS (5432). Bastion (22) -> RDS (5432).
@@ -7,9 +7,9 @@
 # ALB Security Group
 
 resource "aws_security_group" "alb" {
-  name        = "${local.name_prefix}-alb-sg"
+  name        = "${var.name_prefix}-alb-sg"
   description = "Allow HTTP inbound from the internet"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = var.vpc_id
 
   ingress {
     description = "HTTP from internet"
@@ -28,7 +28,7 @@ resource "aws_security_group" "alb" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-alb-sg"
+    Name = "${var.name_prefix}-alb-sg"
   }
 }
 
@@ -36,9 +36,9 @@ resource "aws_security_group" "alb" {
 # ECS Security Group
 
 resource "aws_security_group" "ecs" {
-  name        = "${local.name_prefix}-ecs-sg"
+  name        = "${var.name_prefix}-ecs-sg"
   description = "Allow inbound from ALB on app port"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = var.vpc_id
 
   ingress {
     description     = "App port from ALB"
@@ -57,7 +57,7 @@ resource "aws_security_group" "ecs" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-ecs-sg"
+    Name = "${var.name_prefix}-ecs-sg"
   }
 }
 
@@ -65,9 +65,9 @@ resource "aws_security_group" "ecs" {
 # RDS Security Group
 
 resource "aws_security_group" "rds" {
-  name        = "${local.name_prefix}-rds-sg"
-  description = "Allow PostgreSQL inbound from ECS tasks only"
-  vpc_id      = aws_vpc.main.id
+  name        = "${var.name_prefix}-rds-sg"
+  description = "Allow PostgreSQL inbound from ECS and bastion"
+  vpc_id      = var.vpc_id
 
   ingress {
     description     = "PostgreSQL from ECS"
@@ -94,7 +94,7 @@ resource "aws_security_group" "rds" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-rds-sg"
+    Name = "${var.name_prefix}-rds-sg"
   }
 }
 
@@ -102,9 +102,9 @@ resource "aws_security_group" "rds" {
 # Bastion Security Group
 
 resource "aws_security_group" "bastion" {
-  name        = "${local.name_prefix}-bastion-sg"
+  name        = "${var.name_prefix}-bastion-sg"
   description = "Bastion host: SSH inbound from trusted IPs, outbound for updates and DB access"
-  vpc_id      = aws_vpc.main.id
+  vpc_id      = var.vpc_id
 
   ingress {
     description = "SSH from trusted IPs"
@@ -123,6 +123,6 @@ resource "aws_security_group" "bastion" {
   }
 
   tags = {
-    Name = "${local.name_prefix}-bastion-sg"
+    Name = "${var.name_prefix}-bastion-sg"
   }
 }

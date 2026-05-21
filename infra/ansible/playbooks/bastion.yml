@@ -17,8 +17,8 @@
         state: latest
         update_only: true
 
-# ==================================================================================================================== #
-# PostgreSQL Client
+    # ==================================================================================================================== #
+    # PostgreSQL Client
 
     - name: Install PostgreSQL client
       ansible.builtin.dnf:
@@ -26,8 +26,8 @@
         state: present
       loop: "{{ postgres_client_packages }}"
 
-# ==================================================================================================================== #
-# OS Hardening
+    # ==================================================================================================================== #
+    # OS Hardening
 
     - name: Harden SSH daemon configuration
       ansible.builtin.lineinfile:
@@ -43,3 +43,4 @@
       ansible.builtin.systemd:
         name: sshd
         state: restarted
+

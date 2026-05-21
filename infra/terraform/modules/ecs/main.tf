@@ -1,17 +1,17 @@
 # ==================================================================================================================== #
-# Terraform - ECS Fargate
+# Module - ECS Fargate
 #
 # ECS cluster, ECR repository, task definition, and service. The task runs
-# breachlet-server on the smallest Fargate allocation (0.25 vCPU, 512 MB).
-# Environment variables are injected from RDS outputs and variables.
+# breachlet-server on the smallest Fargate allocation. Environment variables
+# are injected from RDS outputs and root variables.
 # ==================================================================================================================== #
 # Cluster
 
 resource "aws_ecs_cluster" "main" {
-  name = "${local.name_prefix}-cluster"
+  name = "${var.name_prefix}-cluster"
 
   tags = {
-    Name = "${local.name_prefix}-cluster"
+    Name = "${var.name_prefix}-cluster"
   }
 }
 
@@ -47,7 +47,7 @@ data "aws_iam_policy_document" "ecs_task_exec_assume" {
 }
 
 resource "aws_iam_role" "ecs_task_exec" {
-  name               = "${local.name_prefix}-ecs-task-exec"
+  name               = "${var.name_prefix}-ecs-task-exec"
   assume_role_policy = data.aws_iam_policy_document.ecs_task_exec_assume.json
 }
 
@@ -57,14 +57,26 @@ resource "aws_iam_role_policy_attachment" "ecs_task_exec" {
 }
 
 # ==================================================================================================================== #
+# CloudWatch Log Group
+
+resource "aws_cloudwatch_log_group" "ecs" {
+  name              = "/ecs/${var.name_prefix}"
+  retention_in_days = 7
+
+  tags = {
+    Name = "${var.name_prefix}-ecs-logs"
+  }
+}
+
+# ==================================================================================================================== #
 # Task Definition
 
 resource "aws_ecs_task_definition" "app" {
-  family                   = "${local.name_prefix}-task"
+  family                   = "${var.name_prefix}-task"
   network_mode             = "awsvpc"
   requires_compatibilities = ["FARGATE"]
-  cpu                      = var.ecs_cpu
-  memory                   = var.ecs_memory
+  cpu                      = var.cpu
+  memory                   = var.memory
   execution_role_arn       = aws_iam_role.ecs_task_exec.arn
 
   container_definitions = jsonencode([
@@ -82,7 +94,7 @@ resource "aws_ecs_task_definition" "app" {
       environment = [
         { name = "BREACHLET__SERVER__HOST", value = "0.0.0.0" },
         { name = "BREACHLET__SERVER__PORT", value = "3000" },
-        { name = "BREACHLET__DATABASE__ADDRESS", value = aws_db_instance.rds.address },
+        { name = "BREACHLET__DATABASE__ADDRESS", value = var.db_address },
         { name = "BREACHLET__DATABASE__PORT", value = "5432" },
         { name = "BREACHLET__DATABASE__DATABASE", value = var.db_name },
         { name = "BREACHLET__DATABASE__USER", value = var.db_username },
@@ -97,8 +109,8 @@ resource "aws_ecs_task_definition" "app" {
       logConfiguration = {
         logDriver = "awslogs"
         options = {
-          "awslogs-group"         = "/ecs/${local.name_prefix}"
-          "awslogs-region"       = var.region
+          "awslogs-group"          = aws_cloudwatch_log_group.ecs.name
+          "awslogs-region"        = var.region
           "awslogs-stream-prefix" = "breachlet-server"
         }
       }
@@ -106,19 +118,7 @@ resource "aws_ecs_task_definition" "app" {
   ])
 
   tags = {
-    Name = "${local.name_prefix}-task-def"
-  }
-}
-
-# ==================================================================================================================== #
-# CloudWatch Log Group
-
-resource "aws_cloudwatch_log_group" "ecs" {
-  name              = "/ecs/${local.name_prefix}"
-  retention_in_days = 7
-
-  tags = {
-    Name = "${local.name_prefix}-ecs-logs"
+    Name = "${var.name_prefix}-task-def"
   }
 }
 
@@ -126,26 +126,26 @@ resource "aws_cloudwatch_log_group" "ecs" {
 # ECS Service
 
 resource "aws_ecs_service" "app" {
-  name            = "${local.name_prefix}-service"
+  name            = "${var.name_prefix}-service"
   cluster         = aws_ecs_cluster.main.id
   task_definition  = aws_ecs_task_definition.app.arn
   desired_count    = 1
   launch_type      = "FARGATE"
 
   network_configuration {
-    subnets         = aws_subnet.private[*].id
-    security_groups = [aws_security_group.ecs.id]
+    subnets         = var.private_subnet_ids
+    security_groups = [var.ecs_sg_id]
   }
 
   load_balancer {
-    target_group_arn = aws_lb_target_group.app.arn
+    target_group_arn = var.target_group_arn
     container_name    = "breachlet-server"
     container_port    = 3000
   }
 
-  depends_on = [aws_lb_listener.http]
+  depends_on = [var.http_listener_arn]
 
   tags = {
-    Name = "${local.name_prefix}-service"
+    Name = "${var.name_prefix}-service"
   }
 }

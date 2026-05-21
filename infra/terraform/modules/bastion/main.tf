@@ -1,19 +1,17 @@
 # ==================================================================================================================== #
-# Terraform - Bastion EC2
+# Module - Bastion EC2
 #
 # A lightweight bastion host in the public subnet for SSH access and DB admin.
-# Ansible configures this instance after Terraform creates it. The bastion
-# is the only machine that can reach RDS directly, making it the enforcement
-# point for config management.
+# Ansible configures this instance after Terraform creates it.
 # ==================================================================================================================== #
 # SSH Key Pair
 
 resource "aws_key_pair" "bastion" {
-  key_name   = "${local.name_prefix}-bastion-key"
-  public_key = var.bastion_ssh_public_key
+  key_name   = "${var.name_prefix}-bastion-key"
+  public_key = var.ssh_public_key
 
   tags = {
-    Name = "${local.name_prefix}-bastion-key"
+    Name = "${var.name_prefix}-bastion-key"
   }
 }
 
@@ -33,7 +31,7 @@ data "aws_iam_policy_document" "bastion_assume" {
 }
 
 resource "aws_iam_role" "bastion" {
-  name               = "${local.name_prefix}-bastion-role"
+  name               = "${var.name_prefix}-bastion-role"
   assume_role_policy = data.aws_iam_policy_document.bastion_assume.json
 }
 
@@ -43,7 +41,7 @@ resource "aws_iam_role_policy_attachment" "bastion_ssm" {
 }
 
 resource "aws_iam_instance_profile" "bastion" {
-  name = "${local.name_prefix}-bastion-profile"
+  name = "${var.name_prefix}-bastion-profile"
   role = aws_iam_role.bastion.name
 }
 
@@ -62,14 +60,14 @@ data "aws_ami" "amazon_linux_2023" {
 
 resource "aws_instance" "bastion" {
   ami                         = data.aws_ami.amazon_linux_2023.id
-  instance_type               = var.bastion_instance_type
-  subnet_id                   = aws_subnet.public[0].id
-  vpc_security_group_ids      = [aws_security_group.bastion.id]
+  instance_type               = var.instance_type
+  subnet_id                   = var.public_subnet_id
+  vpc_security_group_ids      = [var.bastion_sg_id]
   key_name                    = aws_key_pair.bastion.key_name
   iam_instance_profile        = aws_iam_instance_profile.bastion.name
   associate_public_ip_address = true
 
   tags = {
-    Name = "${local.name_prefix}-bastion"
+    Name = "${var.name_prefix}-bastion"
   }
 }

@@ -133,25 +133,25 @@ All groups allow unrestricted outbound. No other inbound rules exist.
 ## File Layout
 
 ```text
-Dockerfile                             Multi-stage Rust build
-.dockerignore                          Build context exclusions
-infra/terraform/main.tf                Provider, backend, locals
-infra/terraform/vpc.tf                 VPC, subnets, routes, NAT, IGW
-infra/terraform/security-groups.tf     ALB, ECS, RDS, bastion security groups
-infra/terraform/alb.tf                 ALB, HTTP listener, target group
-infra/terraform/ecs.tf                 Cluster, ECR, task def, service
-infra/terraform/rds.tf                 Subnet group, param group, instance
-infra/terraform/bastion.tf             EC2 instance, key pair, IAM role
-infra/terraform/variables.tf           Input variables
-infra/terraform/outputs.tf             ALB DNS, RDS endpoint, ECR URL, bastion IP
-infra/ansible/ansible.cfg              Ansible configuration
-infra/ansible/inventory.ini            Static host inventory
-infra/ansible/group_vars/bastion.yml   Bastion group variables
-infra/ansible/playbooks/bastion.yml    Bastion configuration (hardening, psql)
-infra/ansible/playbooks/deploy.yml    Full deploy (TF apply, ECS update, smoke test)
-infra/ansible/playbooks/rds-setup.yml  RDS post-provisioning (pg_cron extension)
-scripts/deploy.sh                       Bash deploy script (alternative to Ansible)
-.gitlab-ci.yml                          Lint and ECR push pipeline
+Dockerfile                                     Multi-stage Rust build
+.dockerignore                                  Build context exclusions
+infra/terraform/main.tf                        Provider, backend, module composition
+infra/terraform/variables.tf                   Root-level input variables
+infra/terraform/outputs.tf                     Root-level outputs
+infra/terraform/modules/vpc/                   VPC, subnets, routes, NAT, IGW
+infra/terraform/modules/security_groups/       ALB, ECS, RDS, bastion SGs
+infra/terraform/modules/alb/                   ALB, HTTP listener, target group
+infra/terraform/modules/ecs/                   Cluster, ECR, task def, service
+infra/terraform/modules/rds/                   Subnet group, param group, instance
+infra/terraform/modules/bastion/               EC2 instance, key pair, IAM role
+infra/ansible/ansible.cfg                      Ansible configuration
+infra/ansible/inventory.ini                    Static host inventory
+infra/ansible/group_vars/bastion.yml           Bastion group variables
+infra/ansible/playbooks/bastion.yml            Bastion configuration (hardening, psql)
+infra/ansible/playbooks/deploy.yml            Full deploy (TF apply, ECS update, smoke test)
+infra/ansible/playbooks/rds-setup.yml          RDS post-provisioning (pg_cron extension)
+scripts/deploy.sh                               Bash deploy script (alternative to Ansible)
+.gitlab-ci.yml                                  Lint and ECR push pipeline
 ```
 
 ## Cost Estimate (eu-west-2)
