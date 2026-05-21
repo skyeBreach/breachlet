@@ -1,0 +1,54 @@
+# ==================================================================================================================== #
+# Ansible Playbook - RDS Setup
+#
+# Post-provisioning tasks for the RDS instance. Terraform creates the
+# database server, Ansible configures what is inside it: extensions and
+# seed data. This split is deliberate. Terraform owns infrastructure,
+# Ansible owns configuration.
+#
+# Run from the bastion host since it is the only machine with network
+# access to RDS.
+#
+# Usage: ansible-playbook playbooks/rds-setup.yml \
+#          -e "rds_host=RDS_ENDPOINT" \
+#          -e "db_password=SECRET"
+# ==================================================================================================================== #
+# pg_cron Extension
+
+- name: Enable pg_cron extension on RDS
+  hosts: bastion
+  vars:
+    rds_host: "{{ rds_host }}"
+    db_user: "postgres"
+    db_name: "breachlet"
+  tasks:
+    - name: Create pg_cron extension
+      ansible.builtin.command: >
+        psql
+        -h {{ rds_host }}
+        -U {{ db_user }}
+        -d {{ db_name }}
+        -c "CREATE EXTENSION IF NOT EXISTS pg_cron;"
+      environment:
+        PGPASSWORD: "{{ db_password }}"
+      register: pg_cron_result
+      changed_when: "'CREATE EXTENSION' in pg_cron_result.stdout"
+
+# ==================================================================================================================== #
+# Verify
+
+    - name: Verify pg_cron extension is installed
+      ansible.builtin.command: >
+        psql
+        -h {{ rds_host }}
+        -U {{ db_user }}
+        -d {{ db_name }}
+        -c "SELECT extname FROM pg_extension WHERE extname = 'pg_cron';"
+      environment:
+        PGPASSWORD: "{{ db_password }}"
+      register: pg_cron_verify
+      changed_when: false
+
+    - name: Report extension status
+      ansible.builtin.debug:
+        msg: "pg_cron extension installed: {{ pg_cron_verify.stdout_lines | length > 2 }}"

@@ -49,3 +49,16 @@ output "ecs_service_name" {
   description = "ECS service name"
   value       = aws_ecs_service.app.name
 }
+
+# ==================================================================================================================== #
+# Bastion
+
+output "bastion_public_ip" {
+  description = "Public IP of the bastion EC2 instance"
+  value       = aws_instance.bastion.public_ip
+}
+
+output "bastion_public_dns" {
+  description = "Public DNS name of the bastion EC2 instance"
+  value       = aws_instance.bastion.public_dns
+}

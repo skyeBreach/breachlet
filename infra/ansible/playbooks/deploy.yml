@@ -1,0 +1,85 @@
+# ==================================================================================================================== #
+# Ansible Playbook - Deploy
+#
+# Orchestrates a full deploy: Terraform apply, ECS service update, and
+# smoke test. Replaces the bash deploy script with an Ansible workflow
+# that provides idempotency, error handling, and structured reporting.
+#
+# Usage: ansible-playbook playbooks/deploy.yml \
+#          -e "db_password=SECRET" \
+#          -e "bastion_ssh_public_key='ssh-rsa AAA...'"
+# ==================================================================================================================== #
+# Terraform Apply
+
+- name: Apply Terraform infrastructure
+  hosts: localhost
+  connection: local
+  vars:
+    terraform_dir: "../../terraform"
+    tf_vars:
+      region: "{{ region | default('eu-west-2') }}"
+      environment: "{{ env | default('preprod') }}"
+      db_password: "{{ db_password }}"
+      bastion_ssh_public_key: "{{ bastion_ssh_public_key }}"
+  tasks:
+    - name: Initialise Terraform
+      ansible.builtin.command: terraform init
+      args:
+        chdir: "{{ terraform_dir }}"
+
+    - name: Apply Terraform
+      ansible.builtin.command: >
+        terraform apply -auto-approve
+        -var="region={{ tf_vars.region }}"
+        -var="environment={{ tf_vars.environment }}"
+        -var="db_password={{ tf_vars.db_password }}"
+        -var="bastion_ssh_public_key={{ tf_vars.bastion_ssh_public_key }}"
+      args:
+        chdir: "{{ terraform_dir }}"
+      register: tf_apply
+
+    - name: Read Terraform outputs
+      ansible.builtin.command: terraform output -json
+      args:
+        chdir: "{{ terraform_dir }}"
+      register: tf_outputs_raw
+
+    - name: Set Terraform output facts
+      ansible.builtin.set_fact:
+        tf_outputs: "{{ tf_outputs_raw.stdout | from_json }}"
+
+# ==================================================================================================================== #
+# ECS Redeploy
+
+    - name: Force new ECS deployment
+      ansible.builtin.command: >
+        aws ecs update-service
+        --cluster {{ tf_outputs.ecs_cluster_name.value }}
+        --service {{ tf_outputs.ecs_service_name.value }}
+        --force-new-deployment
+        --region {{ tf_vars.region }}
+      register: ecs_update
+
+    - name: Wait for ECS service to stabilise
+      ansible.builtin.command: >
+        aws ecs wait services-stable
+        --cluster {{ tf_outputs.ecs_cluster_name.value }}
+        --services {{ tf_outputs.ecs_service_name.value }}
+        --region {{ tf_vars.region }}
+
+# ==================================================================================================================== #
+# Smoke Test
+
+    - name: Check health endpoint
+      ansible.builtin.uri:
+        url: "http://{{ tf_outputs.alb_dns_name.value }}/health"
+        method: GET
+        status_code: 200
+        return_content: true
+      register: health_check
+      retries: 5
+      delay: 10
+
+    - name: Report deploy status
+      ansible.builtin.debug:
+        msg: "Deploy complete. Health check: {{ health_check.json.status | default('unknown') }}"

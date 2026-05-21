@@ -1,8 +1,8 @@
 # ==================================================================================================================== #
 # Terraform - Security Groups
 #
-# Least-privilege security groups for ALB, ECS, and RDS. Traffic flows
-# Internet -> ALB (80) -> ECS (3000) -> RDS (5432). No other inbound paths.
+# Least-privilege security groups for ALB, ECS, RDS, and bastion. Traffic flows
+# Internet -> ALB (80) -> ECS (3000) -> RDS (5432). Bastion (22) -> RDS (5432).
 # ==================================================================================================================== #
 # ALB Security Group
 
@@ -77,6 +77,14 @@ resource "aws_security_group" "rds" {
     security_groups = [aws_security_group.ecs.id]
   }
 
+  ingress {
+    description     = "PostgreSQL from bastion"
+    from_port       = 5432
+    to_port         = 5432
+    protocol        = "tcp"
+    security_groups = [aws_security_group.bastion.id]
+  }
+
   egress {
     description = "Allow all outbound"
     from_port   = 0
@@ -87,5 +95,34 @@ resource "aws_security_group" "rds" {
 
   tags = {
     Name = "${local.name_prefix}-rds-sg"
+  }
+}
+
+# ==================================================================================================================== #
+# Bastion Security Group
+
+resource "aws_security_group" "bastion" {
+  name        = "${local.name_prefix}-bastion-sg"
+  description = "Bastion host: SSH inbound from trusted IPs, outbound for updates and DB access"
+  vpc_id      = aws_vpc.main.id
+
+  ingress {
+    description = "SSH from trusted IPs"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = var.bastion_ssh_cidrs
+  }
+
+  egress {
+    description = "Allow all outbound"
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name = "${local.name_prefix}-bastion-sg"
   }
 }

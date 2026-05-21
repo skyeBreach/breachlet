@@ -73,3 +73,24 @@ variable "ecs_memory" {
   type        = number
   default     = 512
 }
+
+# ==================================================================================================================== #
+# Bastion
+
+variable "bastion_instance_type" {
+  description = "EC2 instance type for the bastion host"
+  type        = string
+  default     = "t4g.micro"
+}
+
+variable "bastion_ssh_cidrs" {
+  description = "CIDR blocks allowed SSH access to the bastion"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "bastion_ssh_public_key" {
+  description = "SSH public key for bastion host access"
+  type        = string
+  sensitive   = true
+}

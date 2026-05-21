@@ -1,0 +1,45 @@
+# ==================================================================================================================== #
+# Ansible Playbook - Bastion Configuration
+#
+# Configures the bastion EC2 instance after Terraform provisions it. Demonstrates
+# config management: package installs, SSH hardening, and utility setup.
+#
+# Usage: ansible-playbook playbooks/bastion.yml
+# ==================================================================================================================== #
+# System Updates
+
+- name: Update all system packages
+  hosts: bastion
+  tasks:
+    - name: Ensure system packages are up to date
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+        update_only: true
+
+# ==================================================================================================================== #
+# PostgreSQL Client
+
+    - name: Install PostgreSQL client
+      ansible.builtin.dnf:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ postgres_client_packages }}"
+
+# ==================================================================================================================== #
+# OS Hardening
+
+    - name: Harden SSH daemon configuration
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "^#?{{ item.key }}\\s"
+        line: "{{ item.key }} {{ item.value }}"
+        validate: "sshd -t -f %s"
+      loop: "{{ sshd_config_defaults | dict2items }}"
+      notify: Restart sshd
+
+  handlers:
+    - name: Restart sshd
+      ansible.builtin.systemd:
+        name: sshd
+        state: restarted

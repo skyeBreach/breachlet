@@ -1,0 +1,20 @@
+# ==================================================================================================================== #
+# Ansible - Group Variables (Bastion)
+#
+# Variables applied to all bastion hosts.
+# ==================================================================================================================== #
+# Packages
+
+postgres_client_packages:
+  - postgresql17
+
+# ==================================================================================================================== #
+# OS Hardening
+
+sshd_config_defaults:
+  PermitRootLogin: "no"
+  PasswordAuthentication: "no"
+  MaxAuthTries: "3"
+  ClientAliveInterval: "300"
+  ClientAliveCountMax: "2"
+  X11Forwarding: "no"
