@@ -1,0 +1,56 @@
+# ==================================================================================================================== #
+# .dockerignore - Docker Build Context
+#
+# Excludes files that should not be included in the Docker build context.
+# ==================================================================================================================== #
+# Build Artifacts
+
+target/
+
+# Version Control
+
+.git/
+.gitignore
+
+# IDE
+
+.idea/
+.vscode/
+*.swp
+
+# Environment and Secrets
+
+.env
+.env.*
+
+# Infrastructure (not needed inside container)
+
+infra/
+scripts/
+
+# Documentation
+
+docs/
+
+# Tool Config
+
+.markdownlint.yml
+.rustfmt.toml
+clippy.toml
+deny.toml
+typos.toml
+justfile
+justfiles/
+
+# Docker
+
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Misc
+
+LICENSE
+README.md
+AGENTS.md
+tools/
