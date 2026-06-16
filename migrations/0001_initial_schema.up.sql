@@ -11,7 +11,8 @@ CREATE TABLE users (
                     NOT NULL
                     UNIQUE,
     email           VARCHAR(255)
-                    NOT NULL,
+                    NOT NULL
+                    UNIQUE,
 
     -- Metadata
     last_login      TIMESTAMPTZ,
