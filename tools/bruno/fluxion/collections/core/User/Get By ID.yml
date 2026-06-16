@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{base-url}}/api/user/:id"
+  url: "{{base-url}}/user/:id"
   params:
     - name: id
       value: skyebenson@hotmail.com
