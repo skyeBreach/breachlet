@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use breachlet_core::error::AppResult;
+use fluxion_core::error::AppResult;
 use uuid::Uuid;
 
 use crate::user::entity::User;

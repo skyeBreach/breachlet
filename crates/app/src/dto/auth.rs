@@ -1,4 +1,4 @@
-use breachlet_domain::auth::{entity::UserAuthMethod, value_object::AuthProvider};
+use fluxion_domain::auth::{entity::UserAuthMethod, value_object::AuthProvider};
 use serde::{Deserialize, Serialize};
 use sqlx::types::{
     Uuid,

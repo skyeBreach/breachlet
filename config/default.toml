@@ -6,9 +6,9 @@ host = "0.0.0.0"
 port = 3000
 
 [database]
-address = "breachlet-db"
+address = "fluxion-db"
 port = 5432
-database = "breachlet"
+database = "fluxion"
 user = "postgres"
 password = "postgres"
 

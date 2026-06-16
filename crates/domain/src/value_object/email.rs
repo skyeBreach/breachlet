@@ -1,4 +1,4 @@
-use breachlet_core::error::{AppError, AppResult};
+use fluxion_core::error::{AppError, AppResult};
 use garde::{Report, rules::email::parse_email};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;

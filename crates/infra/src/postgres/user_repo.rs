@@ -1,6 +1,6 @@
 use async_trait::async_trait;
-use breachlet_core::error::AppResult;
-use breachlet_domain::user::{entity::User, repo::UserRepository};
+use fluxion_core::error::AppResult;
+use fluxion_domain::user::{entity::User, repo::UserRepository};
 use sqlx::PgPool;
 
 use crate::models::user_model::UserModel;

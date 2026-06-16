@@ -4,7 +4,7 @@
 variable "project_name" {
   description = "Name of the project"
   type        = string
-  default     = "breachlet"
+  default     = "fluxion"
 }
 
 variable "environment" {
@@ -57,7 +57,7 @@ variable "tags" {
   type        = map(string)
   default = {
     Environment = "dev"
-    Project     = "breachlet"
+    Project     = "fluxion"
     ManagedBy   = "opentofu"
     Owner       = "skyeBreach"
   }

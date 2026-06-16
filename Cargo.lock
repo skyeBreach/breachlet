@@ -174,14 +174,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "breachlet-app"
+name = "fluxion-app"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",
- "breachlet-core",
- "breachlet-domain",
- "breachlet-infra",
+ "fluxion-core",
+ "fluxion-domain",
+ "fluxion-infra",
  "garde",
  "regex",
  "serde",
@@ -189,7 +189,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "breachlet-core"
+name = "fluxion-core"
 version = "0.1.0"
 dependencies = [
  "anyhow",
@@ -206,13 +206,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "breachlet-domain"
+name = "fluxion-domain"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-trait",
  "axum",
- "breachlet-core",
+ "fluxion-core",
  "chrono",
  "garde",
  "serde",
@@ -221,14 +221,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "breachlet-infra"
+name = "fluxion-infra"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-trait",
  "axum",
- "breachlet-core",
- "breachlet-domain",
+ "fluxion-core",
+ "fluxion-domain",
  "config",
  "dotenvy",
  "garde",
@@ -243,14 +243,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "breachlet-server"
+name = "fluxion-server"
 version = "0.1.0"
 dependencies = [
  "anyhow",
  "axum",
- "breachlet-app",
- "breachlet-core",
- "breachlet-infra",
+ "fluxion-app",
+ "fluxion-core",
+ "fluxion-infra",
  "chrono",
  "sqlx",
  "thiserror",

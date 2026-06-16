@@ -15,7 +15,7 @@ description = "Stub"
 edition = "2024"
 license = "Apache-2.0"
 readme = "README.md"
-keywords = ["breachlet"]
+keywords = ["fluxion"]
 
 [workspace.dependencies]
 # Web Server Framework
@@ -46,6 +46,6 @@ chrono = "0.4.44"
 uuid = "1.23.1"
 
 # Internal Crates
-breachlet-app = { path = "./crates/app", version = "0.1.0" }
-breachlet-core = { path = "./crates/core", version = "0.1.0" }
-breachlet-infra = { path = "./crates/infra", version = "0.1.0" }
+fluxion-app = { path = "./crates/app", version = "0.1.0" }
+fluxion-core = { path = "./crates/core", version = "0.1.0" }
+fluxion-infra = { path = "./crates/infra", version = "0.1.0" }

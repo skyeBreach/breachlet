@@ -1,6 +1,6 @@
 use axum::{Router, routing::get};
-use breachlet_core::error::AppResult;
-use breachlet_domain::user::repo::UserRepository;
+use fluxion_core::error::AppResult;
+use fluxion_domain::user::repo::UserRepository;
 
 use crate::{
     handler::{health::health, user::build_user_handler},

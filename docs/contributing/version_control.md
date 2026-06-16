@@ -47,10 +47,10 @@ Matches the `type::` label taxonomy on GitLab issues.
 
 Optional. Indicates the crate or concern affected.
 
-- `domain` for `breachlet-domain`
-- `app` for `breachlet-app`
-- `infra` for `breachlet-infra`
-- `core` for `breachlet-core`
+- `domain` for `fluxion-domain`
+- `app` for `fluxion-app`
+- `infra` for `fluxion-infra`
+- `core` for `fluxion-core`
 - `lint` for clippy, typos, formatter configs
 - `migration` for database migrations
 - `docker` for container config

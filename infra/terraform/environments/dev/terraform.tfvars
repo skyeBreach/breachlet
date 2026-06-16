@@ -1,7 +1,7 @@
 # ==================================================================================================================== #
 # Root Environment Configuration
 
-project_name = "breachlet"
+project_name = "fluxion"
 environment  = "dev"
 region       = "eu-west-2"
 
@@ -10,7 +10,7 @@ region       = "eu-west-2"
 
 tags = {
   Environment = "dev"
-  Project     = "breachlet"
+  Project     = "fluxion"
   ManagedBy   = "opentofu"
   Owner       = "skyeBreach"
 }

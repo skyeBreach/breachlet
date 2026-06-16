@@ -4,7 +4,7 @@
 variable "name_prefix" {
   description = "Name of the project"
   type        = string
-  default     = "breachlet"
+  default     = "fluxion"
 }
 
 # ==================================================================================================================== #

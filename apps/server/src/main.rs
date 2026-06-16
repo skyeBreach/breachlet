@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
-use breachlet_app::{router::build_router, services::user_service::UserService, state::AppState};
-use breachlet_core::{config::BackendConfig, error::AppResult, tracing::configure_tracing};
+use fluxion_app::{router::build_router, services::user_service::UserService, state::AppState};
+use fluxion_core::{config::BackendConfig, error::AppResult, tracing::configure_tracing};
 
 use anyhow::Context;
 
-use breachlet_infra::postgres::user_repo::PgUserRepository;
+use fluxion_infra::postgres::user_repo::PgUserRepository;
 use sqlx::postgres::PgPoolOptions;
 use tracing::info;
 

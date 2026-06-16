@@ -1,6 +1,6 @@
 services:
   postgres:
-    container_name: breachlet-db
+    container_name: fluxion-db
     build: ./infra/postgres
     command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
     volumes:
@@ -15,10 +15,10 @@ services:
     ports:
       - "5432:5432"
     networks:
-      - breachlet_network
+      - fluxion_network
 
   pgadmin:
-    container_name: breachlet-pgadmin
+    container_name: fluxion-pgadmin
     image: dpage/pgadmin4:latest
     volumes:
       - pgadmin_working_dir:/var/lib/pgadmin
@@ -34,23 +34,7 @@ services:
     ports:
       - "5433:80"
     networks:
-      - breachlet_network
-
-  breachlet-server:
-    container_name: breachlet-server
-    build:
-      context: .
-      dockerfile: infra/server/Dockerfile
-    env_file:
-      - .env
-    environment:
-      RUST_LOG: "trace"
-    depends_on:
-      - postgres
-    ports:
-      - 3000:3000
-    networks:
-      - breachlet_network
+      - fluxion_network
 
 volumes:
   postgresql_data:
@@ -61,5 +45,5 @@ volumes:
     driver: local
 
 networks:
-  breachlet_network:
+  fluxion_network:
     driver: bridge

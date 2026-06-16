@@ -27,7 +27,7 @@ impl BackendConfig {
             .add_source(File::with_name("config/default").required(false))
             .add_source(File::with_name("config/local").required(false))
             // Non-Development Root Config
-            .add_source(File::with_name("/etc/breachlet/default").required(false))
+            .add_source(File::with_name("/etc/fluxion/default").required(false))
             // Environment
             .add_source(
                 Environment::with_prefix(ENV_PREFIX)
