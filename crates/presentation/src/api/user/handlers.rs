@@ -1,12 +1,9 @@
-use crate::{
-    dto::user::{GetUserPath, UserResponse},
-    state::AppState,
-};
+use crate::api::state::AppState;
 use axum::{
-    Json, Router,
+    Json,
     extract::{Path, State},
-    routing::get,
 };
+use fluxion_app::dto::user::{GetUserPath, UserResponse};
 use fluxion_core::error::AppResult;
 
 pub async fn get_user(
@@ -24,8 +21,4 @@ pub async fn get_user(
 
     // Respond with the found user
     Ok(Json(user))
-}
-
-pub fn build_user_handler() -> Router<AppState> {
-    Router::new().route("/{id}", get(get_user))
 }

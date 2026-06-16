@@ -11,10 +11,12 @@ keywords.workspace = true
 [dependencies]
 anyhow.workspace = true
 axum = { workspace = true, features = ["macros"] }
-fluxion-core.workspace = true
-fluxion-domain = { version = "0.1.0", path = "../domain" }
-fluxion-infra.workspace = true
+
 garde = { version = "0.22.1", features = ["full"] }
 regex = "1.12.3"
 serde = { workspace = true, features = ["derive"] }
 sqlx = { workspace = true, features = ["postgres"] }
+
+# Internal Crates
+fluxion-core = { workspace = true }
+fluxion-domain = { version = "0.1.0", workspace = true }

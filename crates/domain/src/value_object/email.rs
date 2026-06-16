@@ -7,10 +7,6 @@ use std::fmt::Display;
 pub struct Email(String);
 
 impl Email {
-    pub fn new(value: String) -> Self {
-        Self(value)
-    }
-
     pub fn parse(value: String) -> AppResult<Self> {
         if let Err(inner) = parse_email(value.as_str()) {
             let mut report = Report::new();
@@ -37,12 +33,6 @@ impl Email {
 impl AsRef<str> for Email {
     fn as_ref(&self) -> &str {
         &self.0
-    }
-}
-
-impl From<String> for Email {
-    fn from(value: String) -> Self {
-        Self::new(value)
     }
 }
 

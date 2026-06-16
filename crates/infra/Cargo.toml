@@ -12,8 +12,7 @@ keywords.workspace = true
 anyhow = { workspace = true }
 async-trait = "0.1.89"
 axum = { workspace = true, features = ["macros"] }
-fluxion-core.workspace = true
-fluxion-domain = { version = "0.1.0", path = "../domain" }
+
 config = "0.15.22"
 dotenvy = "0.15.7"
 garde = { version = "0.22.1", features = ["full", "pattern"] }
@@ -31,3 +30,7 @@ tokio = { workspace = true, features = ["full"] }
 tracing = { workspace = true, features = ["log"] }
 tracing-subscriber = { workspace = true, features = ["env-filter"] }
 uuid = { workspace = true, features = ["serde", "v4"] }
+
+# Internal Crates
+fluxion-core = { workspace = true }
+fluxion-domain = { version = "0.1.0", workspace = true }

@@ -1,16 +1,17 @@
 use std::sync::Arc;
 
-use fluxion_app::{router::build_router, services::user_service::UserService, state::AppState};
-use fluxion_core::{config::BackendConfig, error::AppResult, tracing::configure_tracing};
+use fluxion_app::services::user_service::UserService;
+use fluxion_core::{config::BackendConfig, tracing::configure_tracing};
 
 use anyhow::Context;
 
 use fluxion_infra::postgres::user_repo::PgUserRepository;
+use fluxion_presentation::api::{scope::build_router, state::AppState};
 use sqlx::postgres::PgPoolOptions;
 use tracing::info;
 
 #[tokio::main]
-async fn main() -> AppResult<()> {
+async fn main() -> anyhow::Result<()> {
     // Configure and Initialise tracing
     configure_tracing();
     info!("Starting Breachlet Backend Server...");

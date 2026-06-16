@@ -1,12 +1,15 @@
 [workspace]
 resolver = "2"
 members = [
+    # Internal Crates (Libraries)
     "crates/app",
     "crates/core",
     "crates/domain",
     "crates/infra",
     "crates/presentation",
-    "apps/server",
+
+    # Applications (Binaries)
+    "apps/api",
 ]
 
 [workspace.package]
@@ -47,14 +50,8 @@ chrono = "0.4.44"
 uuid = "1.23.1"
 
 # Internal Crates
-<<<<<<< HEAD
-breachlet-app = { path = "./crates/app", version = "0.1.0" }
-breachlet-core = { path = "./crates/core", version = "0.1.0" }
-breachlet-domain = { path = "./crates/domain", version = "0.1.0" }
-breachlet-infra = { path = "./crates/infra", version = "0.1.0" }
-breachlet-presentation = { path = "./crates/presentation", version = "0.1.0" }
-=======
 fluxion-app = { path = "./crates/app", version = "0.1.0" }
+fluxion-domain = { path = "./crates/domain", version = "0.1.0" }
 fluxion-core = { path = "./crates/core", version = "0.1.0" }
 fluxion-infra = { path = "./crates/infra", version = "0.1.0" }
->>>>>>> main
+fluxion-presentation = { path = "./crates/presentation", version = "0.1.0" }

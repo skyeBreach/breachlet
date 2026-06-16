@@ -1,7 +1,7 @@
 use std::net::IpAddr;
 
 use fluxion_domain::auth::{
-    entity::{UserAuthMethod, UserSession},
+    entity::UserAuthMethod,
     value_object::{AuthProvider, UserSessionStatus},
 };
 use sqlx::types::chrono::{DateTime, Utc};

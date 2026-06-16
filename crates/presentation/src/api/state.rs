@@ -1,4 +1,4 @@
-use crate::services::user_service::UserService;
+use fluxion_app::services::user_service::UserService;
 
 use std::sync::Arc;
 

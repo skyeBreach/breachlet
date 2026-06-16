@@ -1,5 +1,5 @@
 [package]
-name = "breachlet-presentation"
+name = "fluxion-presentation"
 version.workspace = true
 authors.workspace = true
 description.workspace = true
@@ -9,6 +9,9 @@ readme.workspace = true
 keywords.workspace = true
 
 [dependencies]
+anyhow = { workspace = true }
 axum = { workspace = true, features = ["macros"] }
-breachlet-app.workspace = true
-breachlet-domain.workspace = true
+
+# Internal Crates
+fluxion-app = { workspace = true }
+fluxion-core = { workspace = true }

@@ -24,7 +24,7 @@ impl DatabaseConfig {
     pub fn url(&self) -> String {
         format!(
             "postgres://{}:{}@{}:{}/{}",
-            &self.user, self.password, &self.address, &self.port, &self.database
+            self.user, self.password, self.address, self.port, self.database
         )
     }
 }
