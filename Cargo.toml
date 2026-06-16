@@ -49,6 +49,9 @@ chrono = "0.4.44"
 # ID Generation
 uuid = "1.23.1"
 
+# Validation & Sanitization
+garde = { version = "0.23.0", features = ["full", "pattern"] }
+
 # Internal Crates
 fluxion-app = { path = "./crates/app", version = "0.1.0" }
 fluxion-domain = { path = "./crates/domain", version = "0.1.0" }
