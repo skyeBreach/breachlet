@@ -52,6 +52,13 @@ uuid = "1.23.1"
 # Validation & Sanitization
 garde = { version = "0.23.0", features = ["full", "pattern"] }
 
+# Testing
+fake = "5.1.0"
+claims = "0.8.0"
+rand = "0.10.1"
+quickcheck = "1.1.0"
+quickcheck_macros = "1.2.0"
+
 # Internal Crates
 fluxion-app = { path = "./crates/app", version = "0.1.0" }
 fluxion-domain = { path = "./crates/domain", version = "0.1.0" }
