@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use fluxion_core::error::{AppError, AppResult};
+use fluxion_core::error::service_error::{ServiceError, ServiceResult};
 use fluxion_domain::{user::repo::UserRepository, value_object::email::Email};
 use sqlx::types::Uuid;
 
@@ -18,13 +18,13 @@ impl UserService {
     pub async fn get_user_by_id(
         &self,
         id: Uuid,
-    ) -> AppResult<UserResponse> {
+    ) -> ServiceResult<UserResponse> {
         // Get user via users repo
         let user = self
             .user_repo
             .find_by_id(id)
             .await?
-            .ok_or_else(|| AppError::NotFound(format!("Could not find user with id {}", id)))?;
+            .ok_or_else(|| ServiceError::NotFound(format!("Could not find user with id {}", id)))?;
 
         // Convert found user to response dto
         let res = UserResponse::from(user);
@@ -35,13 +35,13 @@ impl UserService {
     pub async fn get_user_by_email(
         &self,
         email: Email,
-    ) -> AppResult<UserResponse> {
+    ) -> ServiceResult<UserResponse> {
         // Get user via users repo
         let user = self
             .user_repo
             .find_by_email(email.to_string())
             .await?
-            .ok_or_else(|| AppError::NotFound(format!("Could not find user with email {}", email)))?;
+            .ok_or_else(|| ServiceError::NotFound(format!("Could not find user with email {}", email)))?;
 
         // Convert found user to response dto
         let res = UserResponse::from(user);

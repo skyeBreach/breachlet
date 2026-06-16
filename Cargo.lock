@@ -639,6 +639,7 @@ dependencies = [
  "fluxion-core",
  "garde",
  "serde",
+ "thiserror",
  "tracing",
  "uuid",
 ]

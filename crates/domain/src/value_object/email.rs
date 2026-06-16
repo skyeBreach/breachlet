@@ -1,4 +1,3 @@
-use fluxion_core::error::{AppError, AppResult};
 use garde::{Report, rules::email::parse_email};
 use serde::{Deserialize, Serialize};
 use std::fmt::Display;
@@ -7,7 +6,7 @@ use std::fmt::Display;
 pub struct Email(String);
 
 impl Email {
-    pub fn parse(value: String) -> AppResult<Self> {
+    pub fn parse(value: String) -> Result<Self, String> {
         if let Err(inner) = parse_email(value.as_str()) {
             let mut report = Report::new();
             report.append(
@@ -15,14 +14,10 @@ impl Email {
                 garde::Error::new(inner.to_string()),
             );
 
-            return Err(AppError::Validation(report));
+            return Err(report.to_string());
         }
 
         Ok(Self(value))
-    }
-
-    pub fn parse_str(value: &str) -> AppResult<Self> {
-        Self::parse(value.to_string())
     }
 
     pub fn as_str(&self) -> &str {

@@ -1,5 +1,6 @@
 use async_trait::async_trait;
-use fluxion_core::error::AppResult;
+
+use fluxion_core::error::repository_error::RepositoryResult;
 use uuid::Uuid;
 
 use crate::auth::entity::UserAuthMethod;
@@ -9,5 +10,5 @@ pub trait AuthRepository: Send + Sync {
     async fn find_user_auth_method_by_id(
         &self,
         id: Uuid,
-    ) -> AppResult<Option<UserAuthMethod>>;
+    ) -> RepositoryResult<Option<UserAuthMethod>>;
 }

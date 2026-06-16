@@ -1,4 +1,4 @@
-use fluxion_core::error::{AppError, AppResult};
+use fluxion_core::error::service_error::{ServiceError, ServiceResult};
 use fluxion_domain::{user::entity::User, value_object::email::Email};
 
 use serde::{Deserialize, Serialize};
@@ -24,7 +24,7 @@ impl From<User> for UserResponse {
         Self {
             id: value.id,
             username: value.username,
-            email: value.email,
+            email: value.email.to_string(),
 
             last_login: value.last_login,
             created_at: value.created_at,
@@ -40,14 +40,14 @@ pub enum GetUserPath {
 }
 
 impl FromStr for GetUserPath {
-    type Err = AppError;
+    type Err = ServiceError;
 
-    fn from_str(s: &str) -> AppResult<Self> {
+    fn from_str(s: &str) -> ServiceResult<Self> {
         if let Ok(uuid) = Uuid::parse_str(s) {
             return Ok(Self::Id(uuid));
         }
 
-        if let Ok(email) = Email::parse_str(s) {
+        if let Ok(email) = Email::parse(s.to_string()) {
             return Ok(Self::Email(email));
         }
 
@@ -57,6 +57,6 @@ impl FromStr for GetUserPath {
             garde::Error::new("Must be a valid UUID or email address"),
         );
 
-        Err(AppError::Validation(report))
+        Err(ServiceError::Validation(report))
     }
 }

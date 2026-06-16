@@ -4,12 +4,12 @@ use axum::{
     extract::{Path, State},
 };
 use fluxion_app::dto::user::{GetUserPath, UserResponse};
-use fluxion_core::error::AppResult;
+use fluxion_core::error::service_error::ServiceResult;
 
 pub async fn get_user(
     State(state): State<AppState>,
     Path(id): Path<String>,
-) -> AppResult<Json<UserResponse>> {
+) -> ServiceResult<Json<UserResponse>> {
     // Parse path req as either Uuid or Email
     let id: GetUserPath = id.parse()?;
 

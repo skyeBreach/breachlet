@@ -1,5 +1,5 @@
 use crate::dto::auth::UserAuthMethodResponse;
-use fluxion_core::error::{AppError, AppResult};
+use fluxion_core::error::service_error::{ServiceError, ServiceResult};
 use fluxion_domain::{auth::repo::AuthRepository, user::repo::UserRepository};
 use sqlx::types::Uuid;
 use std::sync::Arc;
@@ -20,13 +20,13 @@ impl AuthService {
     pub async fn get_auth_method_by_id(
         &self,
         id: Uuid,
-    ) -> AppResult<UserAuthMethodResponse> {
+    ) -> ServiceResult<UserAuthMethodResponse> {
         // Get user via users repo
         let user_auth_method = self
             .auth_repo
             .find_user_auth_method_by_id(id)
             .await?
-            .ok_or_else(|| AppError::NotFound(format!("Could not find user with id {}", id)))?;
+            .ok_or_else(|| ServiceError::NotFound(format!("Could not find user with id {}", id)))?;
 
         // Convert found user to response dto
         let res = UserAuthMethodResponse::from(user_auth_method);

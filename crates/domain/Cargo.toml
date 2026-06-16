@@ -21,3 +21,4 @@ uuid = { workspace = true, features = ["serde", "v4"] }
 
 # Internal Crates
 fluxion-core = { workspace = true }
+thiserror.workspace = true
