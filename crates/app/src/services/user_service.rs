@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
-use breachlet_core::error::{AppError, AppResult};
-use breachlet_domain::{user::repo::UserRepository, value_object::email::Email};
+use fluxion_core::error::{AppError, AppResult};
+use fluxion_domain::{user::repo::UserRepository, value_object::email::Email};
 use sqlx::types::Uuid;
 
 use crate::dto::user::UserResponse;

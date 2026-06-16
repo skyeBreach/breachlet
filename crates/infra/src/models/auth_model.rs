@@ -1,6 +1,6 @@
 use std::net::IpAddr;
 
-use breachlet_domain::auth::{
+use fluxion_domain::auth::{
     entity::{UserAuthMethod, UserSession},
     value_object::{AuthProvider, UserSessionStatus},
 };

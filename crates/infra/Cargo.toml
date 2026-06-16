@@ -1,5 +1,5 @@
 [package]
-name = "breachlet-infra"
+name = "fluxion-infra"
 version = "0.1.0"
 authors.workspace = true
 description.workspace = true
@@ -12,8 +12,8 @@ keywords.workspace = true
 anyhow = { workspace = true }
 async-trait = "0.1.89"
 axum = { workspace = true, features = ["macros"] }
-breachlet-core.workspace = true
-breachlet-domain = { version = "0.1.0", path = "../domain" }
+fluxion-core.workspace = true
+fluxion-domain = { version = "0.1.0", path = "../domain" }
 config = "0.15.22"
 dotenvy = "0.15.7"
 garde = { version = "0.22.1", features = ["full", "pattern"] }

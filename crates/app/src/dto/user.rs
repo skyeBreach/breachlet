@@ -1,5 +1,5 @@
-use breachlet_core::error::{AppError, AppResult};
-use breachlet_domain::{user::entity::User, value_object::email::Email};
+use fluxion_core::error::{AppError, AppResult};
+use fluxion_domain::{user::entity::User, value_object::email::Email};
 
 use serde::{Deserialize, Serialize};
 use sqlx::types::{

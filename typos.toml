@@ -16,7 +16,7 @@ extend-ignore-re = [
 
 [default.extend-words]
 # Repo Specific Words
-breachlet = "breachlet"
+fluxion = "fluxion"
 
 # ==================================================================================================================== #
 # Files

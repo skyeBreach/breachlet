@@ -1,6 +1,6 @@
 use async_trait::async_trait;
-use breachlet_core::error::AppResult;
-use breachlet_domain::auth::{entity::UserAuthMethod, repo::AuthRepository};
+use fluxion_core::error::AppResult;
+use fluxion_domain::auth::{entity::UserAuthMethod, repo::AuthRepository};
 use sqlx::PgPool;
 
 use crate::models::auth_model::UserAuthMethodModel;

@@ -1,5 +1,5 @@
 [package]
-name = "breachlet-core"
+name = "fluxion-core"
 version = "0.1.0"
 authors.workspace = true
 description.workspace = true

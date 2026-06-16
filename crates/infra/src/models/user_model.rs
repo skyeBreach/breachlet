@@ -1,4 +1,4 @@
-use breachlet_domain::user::entity::User;
+use fluxion_domain::user::entity::User;
 use sqlx::types::chrono::{DateTime, Utc};
 use uuid::Uuid;
 

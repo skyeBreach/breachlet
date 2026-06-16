@@ -7,7 +7,7 @@ use axum::{
     extract::{Path, State},
     routing::get,
 };
-use breachlet_core::error::AppResult;
+use fluxion_core::error::AppResult;
 
 pub async fn get_user(
     State(state): State<AppState>,

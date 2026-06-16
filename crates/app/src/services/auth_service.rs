@@ -1,6 +1,6 @@
 use crate::dto::auth::UserAuthMethodResponse;
-use breachlet_core::error::{AppError, AppResult};
-use breachlet_domain::{auth::repo::AuthRepository, user::repo::UserRepository};
+use fluxion_core::error::{AppError, AppResult};
+use fluxion_domain::{auth::repo::AuthRepository, user::repo::UserRepository};
 use sqlx::types::Uuid;
 use std::sync::Arc;
 
