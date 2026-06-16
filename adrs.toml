@@ -1,0 +1,17 @@
+adr_dir = "docs/adr"
+mode = "nextgen"
+no_edit = false
+
+[templates]
+# Default format: "nygard" or "madr"
+format = "madr"
+
+# Default variant: "full", "minimal", or "bare"
+variant = "full"
+
+# Path to custom template file (optional)
+# custom = "templates/custom.md"
+
+[generate]
+
+[export]
