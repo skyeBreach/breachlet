@@ -18,7 +18,15 @@ chrono = { workspace = true, features = ["serde"] }
 garde = { workspace = true, features = ["full", "pattern"] }
 tracing = { workspace = true }
 uuid = { workspace = true, features = ["serde", "v4"] }
+thiserror = { workspace = true }
 
 # Internal Crates
 fluxion-core = { workspace = true }
-thiserror.workspace = true
+
+[dev-dependencies]
+# Testing
+claims = { workspace = true }
+fake = { workspace = true }
+quickcheck = { workspace = true }
+quickcheck_macros = { workspace = true }
+rand = { workspace = true }
